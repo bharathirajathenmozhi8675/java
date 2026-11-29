@@ -34,6 +34,6 @@ Open http://localhost:5173
 Add screenshots here.
 
 ## Author
-Your Name
+BharathiRaja
 ## Run Locally
 Requirements: Java 17, MySQL, Node.js
