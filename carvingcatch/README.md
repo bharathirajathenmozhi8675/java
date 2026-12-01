@@ -37,3 +37,4 @@ Add screenshots here.
 BharathiRaja
 ## Run Locally
 Requirements: Java 17, MySQL, Node.js
+Jenkins auto build test
