@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000", "http://192.168.1.103:3000"})
+@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000", "http://192.168.1.146:3000"})
 public class AuthController {
 
     private static final List<String> SELF_REGISTER_ROLES =
