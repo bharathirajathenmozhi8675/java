@@ -26,6 +26,18 @@ pipeline {
                 }
             }
         }
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    bat 'echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin'
+                    bat 'docker tag carvingcatch-backend:latest %DOCKER_USER%/carvingcatch-backend:latest'
+                    bat 'docker tag carvingcatch-backend:%BUILD_NUMBER% %DOCKER_USER%/carvingcatch-backend:%BUILD_NUMBER%'
+                    bat 'docker push %DOCKER_USER%/carvingcatch-backend:latest'
+                    bat 'docker push %DOCKER_USER%/carvingcatch-backend:%BUILD_NUMBER%'
+                    bat 'docker logout'
+                }
+            }
+        }
         stage('Deploy') {
             environment { JENKINS_NODE_COOKIE = 'dontKillMe' }
             steps {
