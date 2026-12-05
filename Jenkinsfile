@@ -10,11 +10,48 @@ pipeline {
         JWT_SECRET  = credentials('JWT_SECRET')
     }
 
+
     stages {
         stage('Build') {
             steps {
                 dir('carvingcatch') {
                     bat 'mvnw.cmd clean package -DskipTests'
+                }
+            }
+        }
+        pipeline {
+            agent any
+
+            triggers { pollSCM('H/2 * * * *') }
+
+            environment {
+                PATH        = "C:\\Users\\bhara\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+                DB_URL      = credentials('DB_URL')
+                DB_USERNAME = credentials('DB_USERNAME')
+                DB_PASSWORD = credentials('DB_PASSWORD')
+                JWT_SECRET  = credentials('JWT_SECRET')
+            }
+
+            stages {
+                stage('Build') {
+                    steps {
+                        dir('carvingcatch') {
+                            bat 'mvnw.cmd clean package -DskipTests'
+                        }
+                    }
+                }
+                stage('Docker Build') {
+                    steps {
+                        dir('carvingcatch') {
+                            bat 'docker build -t carvingcatch-backend:%BUILD_NUMBER% -t carvingcatch-backend:latest .'
+                        }
+                    }
+                }
+                stage('Deploy') {
+                    environment { JENKINS_NODE_COOKIE = 'dontKillMe' }
+                    steps {
+                        // ippo irukkura Deploy lines appadiye irukkattum
+                    }
                 }
             }
         }
